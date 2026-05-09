@@ -1,0 +1,10 @@
+services:
+  work-search:
+    build: .
+    container_name: work_search
+    env_file:
+      - .env
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./data:/app/data
+    restart: unless-stopped
